@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IESMA  - Sistemas & Programación POR AMY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #141420;
+            --primary: #ff006e;
+            --secondary: #8338ec;
+            --accent: #3a86ff;
+            --text: #f8f9fa;
+            --text-dim: #a0a0b0;
+            --gradient-1: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);
+            --gradient-2: linear-gradient(135deg, #3a86ff 0%, #06ffa5 100%);
+            --glow: 0 0 30px rgba(255, 0, 110, 0.3);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            background: 
+                radial-gradient(circle at 20% 50%, var(--primary) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--secondary) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, var(--accent) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 0, 110, 0.8)); }
+        }
+
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .academy-tag {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 0, 110, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        /* Questions Grid */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .question-card:nth-child(1) { animation-delay: 0.1s; }
+        .question-card:nth-child(2) { animation-delay: 0.2s; }
+        .question-card:nth-child(3) { animation-delay: 0.3s; }
+        .question-card:nth-child(4) { animation-delay: 0.4s; }
+        .question-card:nth-child(5) { animation-delay: 0.5s; }
+        .question-card:nth-child(6) { animation-delay: 0.6s; }
+        .question-card:nth-child(7) { animation-delay: 0.7s; }
+        .question-card:nth-child(8) { animation-delay: 0.8s; }
+        .question-card:nth-child(9) { animation-delay: 0.9s; }
+        .question-card:nth-child(10) { animation-delay: 1s; }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .question-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        .question-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .answer {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer strong {
+            color: var(--text);
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .answer ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .answer li {
+            margin: 12px 0;
+            position: relative;
+        }
+
+        .answer li::marker {
+            color: var(--primary);
+        }
+
+        .code-highlight {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(58, 134, 255, 0.15);
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9em;
+            color: var(--accent);
+            border: 1px solid rgba(58, 134, 255, 0.3);
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-1);
+            margin: 80px 0;
+            border-radius: 2px;
+            animation: expandWidth 1.5s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Section headers */
+        .section-header {
+            text-align: center;
+            margin: 80px 0 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-family: 'Space Mono', monospace;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            color: var(--text-dim);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+                padding: 30px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll effects */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <header>
+            <p class="subtitle">IESMA</p>
+            <h1>SISTEMAS</h1>
+            <div class="academy-tag">Echo por Amy Gonzales</div>
+        </header>
+
+        <!-- Programación Section -->
+        <div class="section-header">
+            <h2 class="section-title">Programación</h2>
+            <p class="section-subtitle">Fundamentos Esenciales</p>
+        </div>
+
+        <div class="questions-grid">
+            <!-- Question 1 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">1</div>
+                    <h3 class="question-title">¿Qué es un Algoritmo?</h3>
+                    <div class="answer">
+                        Un <strong>algoritmo</strong> es una secuencia finita y ordenada de pasos o instrucciones precisas diseñadas para resolver un problema específico o realizar una tarea. Es como una receta que indica exactamente qué hacer, cuándo y cómo hacerlo.
+                        <br><br>
+                        <strong>Características clave:</strong>
+                        <ul>
+                            <li><strong>Finito:</strong> Debe terminar después de un número determinado de pasos</li>
+                            <li><strong>Definido:</strong> Cada paso debe ser claro y sin ambigüedades</li>
+                            <li><strong>Efectivo:</strong> Debe resolver el problema para el que fue diseñado</li>
+                            <li><strong>Entrada y Salida:</strong> Recibe datos de entrada y produce resultados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">2</div>
+                    <h3 class="question-title">Algoritmos de Alto Nivel y Bajo Nivel</h3>
+                    <div class="answer">
+                        <strong>Algoritmo de Alto Nivel:</strong> Se expresa en un lenguaje más cercano al humano, abstracto e independiente de la máquina. Ejemplo: pseudocódigo o lenguajes como <span class="code-highlight">Python</span>, <span class="code-highlight">JavaScript</span>.
+                        <br><br>
+                        <strong>Algoritmo de Bajo Nivel:</strong> Está más cerca del lenguaje máquina, con instrucciones específicas para el hardware. Ejemplo: lenguaje ensamblador o <span class="code-highlight">Assembly</span>.
+                        <br><br>
+                        <strong>Diferencia principal:</strong> Los algoritmos de alto nivel son más fáciles de entender y escribir, mientras que los de bajo nivel ofrecen mayor control sobre el hardware pero son más complejos.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">3</div>
+                    <h3 class="question-title">Características de Lenguajes de Alto y Bajo Nivel</h3>
+                    <div class="answer">
+                        <strong>Lenguajes de Alto Nivel:</strong>
+                        <ul>
+                            <li>Sintaxis similar al lenguaje humano</li>
+                            <li>Portabilidad entre diferentes sistemas</li>
+                            <li>Mayor abstracción del hardware</li>
+                            <li>Facilitan el desarrollo y mantenimiento</li>
+                            <li>Ejemplos: Python, Java, C++, JavaScript</li>
+                        </ul>
+                        <strong>Lenguajes de Bajo Nivel:</strong>
+                        <ul>
+                            <li>Cercanos al código máquina</li>
+                            <li>Control directo sobre hardware</li>
+                            <li>Mayor eficiencia y velocidad</li>
+                            <li>Específicos para cada arquitectura</li>
+                            <li>Ejemplos: Assembly, lenguaje máquina</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">4</div>
+                    <h3 class="question-title">Tipos de Datos</h3>
+                    <div class="answer">
+                        Los <strong>tipos de datos</strong> definen el tipo de valor que puede almacenar una variable y las operaciones que se pueden realizar sobre ella.
+                        <br><br>
+                        <strong>Tipos fundamentales:</strong>
+                        <ul>
+                            <li><strong>Enteros (int):</strong> Números sin decimales → <span class="code-highlight">42, -7, 0</span></li>
+                            <li><strong>Flotantes (float):</strong> Números con decimales → <span class="code-highlight">3.14, -0.5</span></li>
+                            <li><strong>Cadenas (string):</strong> Texto → <span class="code-highlight">"Hola Mundo"</span></li>
+                            <li><strong>Booleanos (bool):</strong> Valores lógicos → <span class="code-highlight">true, false</span></li>
+                            <li><strong>Caracteres (char):</strong> Un solo carácter → <span class="code-highlight">'A'</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">5</div>
+                    <h3 class="question-title">5 Lenguajes de Programación</h3>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Python:</strong> Versátil, fácil de aprender, ideal para IA, análisis de datos y desarrollo web</li>
+                            <li><strong>JavaScript:</strong> Lenguaje fundamental para desarrollo web frontend y backend (Node.js)</li>
+                            <li><strong>Java:</strong> Multiplataforma, usado en aplicaciones empresariales y Android</li>
+                            <li><strong>C++:</strong> Alto rendimiento, usado en videojuegos y sistemas críticos</li>
+                            <li><strong>SQL:</strong> Especializado en gestión y consulta de bases de datos relacionales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <!-- Investigación Section -->
+        <div class="section-header">
+            <h2 class="section-title">Investigación</h2>
+            <p class="section-subtitle">Análisis de Datos</p>
+        </div>
+
+        <div class="questions-grid">
+            <!-- Question 6 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">6</div>
+                    <h3 class="question-title">¿Qué es Analítica de Datos?</h3>
+                    <div class="answer">
+                        La <strong>analítica de datos</strong> es el proceso de examinar, limpiar, transformar y modelar datos con el objetivo de descubrir información útil, llegar a conclusiones y apoyar la toma de decisiones.
+                        <br><br>
+                        <strong>Componentes principales:</strong>
+                        <ul>
+                            <li><strong>Recopilación:</strong> Obtención de datos de diversas fuentes</li>
+                            <li><strong>Procesamiento:</strong> Limpieza y transformación de datos</li>
+                            <li><strong>Análisis:</strong> Aplicación de técnicas estadísticas y matemáticas</li>
+                            <li><strong>Visualización:</strong> Presentación de resultados de forma comprensible</li>
+                            <li><strong>Interpretación:</strong> Extracción de insights accionables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">7</div>
+                    <h3 class="question-title">¿Qué es Minería de Datos?</h3>
+                    <div class="answer">
+                        La <strong>minería de datos</strong> (Data Mining) es el proceso de descubrir patrones, correlaciones y tendencias ocultas en grandes volúmenes de datos mediante técnicas de inteligencia artificial, aprendizaje automático y estadística.
+                        <br><br>
+                        <strong>Técnicas comunes:</strong>
+                        <ul>
+                            <li><strong>Clasificación:</strong> Categorizar datos en grupos predefinidos</li>
+                            <li><strong>Clustering:</strong> Agrupar datos similares sin categorías previas</li>
+                            <li><strong>Asociación:</strong> Encontrar relaciones entre variables</li>
+                            <li><strong>Predicción:</strong> Pronosticar valores futuros basándose en datos históricos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">8</div>
+                    <h3 class="question-title">¿Qué es BigData?</h3>
+                    <div class="answer">
+                        <strong>Big Data</strong> se refiere a conjuntos de datos extremadamente grandes y complejos que no pueden ser procesados eficientemente con herramientas tradicionales de gestión de datos.
+                        <br><br>
+                        <strong>Las 5 V's del Big Data:</strong>
+                        <ul>
+                            <li><strong>Volumen:</strong> Cantidad masiva de datos generados</li>
+                            <li><strong>Velocidad:</strong> Rapidez de generación y procesamiento</li>
+                            <li><strong>Variedad:</strong> Diferentes tipos y formatos de datos</li>
+                            <li><strong>Veracidad:</strong> Calidad y confiabilidad de los datos</li>
+                            <li><strong>Valor:</strong> Capacidad de extraer información útil</li>
+                        </ul>
+                        <strong>Tecnologías:</strong> Hadoop, Spark, NoSQL, sistemas distribuidos
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">9</div>
+                    <h3 class="question-title">¿Qué son Tablas Dinámicas?</h3>
+                    <div class="answer">
+                        Las <strong>tablas dinámicas</strong> son herramientas poderosas para resumir, analizar, explorar y presentar datos de forma interactiva. Permiten reorganizar y agrupar información sin modificar los datos originales.
+                        <br><br>
+                        <strong>Funcionalidades principales:</strong>
+                        <ul>
+                            <li><strong>Resumen automático:</strong> Agrupación y cálculo de totales, promedios, etc.</li>
+                            <li><strong>Filtrado dinámico:</strong> Mostrar solo datos relevantes</li>
+                            <li><strong>Reorganización:</strong> Cambiar filas y columnas fácilmente</li>
+                            <li><strong>Visualización:</strong> Crear gráficos interactivos</li>
+                        </ul>
+                        <strong>Usos comunes:</strong> Excel, Google Sheets, herramientas BI
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question-card">
+                <div class="card-content">
+                    <div class="question-number">10</div>
+                    <h3 class="question-title">3 Herramientas para Análisis de Datos</h3>
+                    <div class="answer">
+                        <ul>
+                            <li>
+                                <strong>Microsoft Excel / Google Sheets:</strong> Hojas de cálculo versátiles con funciones estadísticas, tablas dinámicas y visualización básica. Ideal para análisis de pequeña y mediana escala.
+                            </li>
+                            <li>
+                                <strong>Python (con pandas, NumPy, Matplotlib):</strong> Lenguaje de programación con bibliotecas especializadas para manipulación de datos, análisis estadístico y visualización avanzada. Perfecto para análisis automatizado y reproducible.
+                            </li>
+                            <li>
+                                <strong>Tableau / Power BI:</strong> Plataformas de Business Intelligence que permiten crear dashboards interactivos y visualizaciones profesionales conectando múltiples fuentes de datos. Excelente para presentación de insights empresariales.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Profe pongame 50 porfa Gracias</p>
+        </footer>
+    </div>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Add parallax effect to background
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.bg-animation').style.transform = 
+                `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Card hover effect
+        document.querySelectorAll('.question-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
